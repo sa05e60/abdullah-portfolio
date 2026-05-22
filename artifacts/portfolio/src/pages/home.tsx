@@ -218,7 +218,36 @@ export default function Home() {
         id="hero"
         className="relative min-h-screen flex items-center overflow-hidden px-6 pt-24"
       >
-        <div className="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 items-center">
+        {/* Full-bleed photo — absolutely placed, fades into black */}
+        <motion.div
+          style={{ y: photoY }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          className="absolute inset-y-0 right-0 w-[55%] md:w-[52%] pointer-events-none"
+        >
+          {/* Crimson ambient glow behind the figure */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_65%_50%,rgba(143,18,18,0.12),transparent_75%)]" />
+
+          <motion.img
+            src={profilePhoto}
+            alt="Abdullah Ibrahem"
+            data-testid="img-profile"
+            animate={{ y: [0, -14, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-0 w-full h-full object-contain object-[center_10%] grayscale"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%), linear-gradient(to bottom, black 55%, transparent 96%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%), linear-gradient(to bottom, black 55%, transparent 96%)",
+              maskComposite: "intersect",
+              WebkitMaskComposite: "destination-in",
+            }}
+          />
+        </motion.div>
+
+        <div className="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center">
           {/* Text side */}
           <motion.div
             style={{ y: textY }}
@@ -272,40 +301,6 @@ export default function Home() {
             >
               Discover <ArrowDown size={13} className="animate-bounce" />
             </motion.a>
-          </motion.div>
-
-          {/* Photo side — parallax + float */}
-          <motion.div
-            style={{ y: photoY }}
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            className="relative flex justify-center lg:justify-end"
-          >
-            <motion.div
-              animate={{ y: [0, -18, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-            >
-              {/* Crimson glow halo behind photo */}
-              <div className="absolute -inset-8 rounded-full bg-primary/6 blur-3xl" />
-              <div className="absolute -inset-2 rounded-full bg-primary/4 blur-xl" />
-
-              <img
-                src={profilePhoto}
-                alt="Abdullah Ibrahem"
-                data-testid="img-profile"
-                className="relative w-[280px] md:w-[350px] lg:w-[400px] h-auto object-contain drop-shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
-              />
-            </motion.div>
-
-            {/* Decorative spinning ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-              className="absolute -top-8 -right-6 w-36 h-36 border border-primary/12 rounded-full"
-            />
-            <div className="absolute -bottom-10 -left-10 w-60 h-60 border border-white/[0.03] rounded-full" />
           </motion.div>
         </div>
 
