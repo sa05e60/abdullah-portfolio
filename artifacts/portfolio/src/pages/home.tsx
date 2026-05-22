@@ -275,24 +275,69 @@ export default function Home() {
             style={{ zIndex: 20 }}
             className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none"
           >
-            <motion.h1
+            <motion.div
               initial={{ opacity: 0, y: 60, scale: 0.95, filter: "blur(10px)" }} 
               animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className="font-serif font-medium text-white/[0.10] tracking-[-0.01em] text-center w-full"
-              style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)", lineHeight: 0.86 }}
+              className="relative w-full flex justify-center"
             >
-              ABDULLAH
-            </motion.h1>
-            <motion.h1
+              <h1
+                className="font-serif font-medium text-white/[0.10] tracking-[-0.01em] text-center w-full"
+                style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)", lineHeight: 0.86 }}
+              >
+                ABDULLAH
+              </h1>
+              <motion.h1
+                initial={{ WebkitMaskPosition: "200% 0%" }}
+                animate={{ WebkitMaskPosition: ["200% 0%", "-100% 0%"] }}
+                transition={{ duration: 4, ease: "linear", repeat: Infinity, repeatDelay: 2, delay: 1.5 }}
+                className="absolute inset-0 font-serif font-medium tracking-[-0.01em] text-center w-full text-transparent pointer-events-none"
+                style={{ 
+                  fontSize: "clamp(4.5rem, 16.5vw, 20rem)", 
+                  lineHeight: 0.86,
+                  WebkitTextStroke: "1.5px rgba(143,18,18,0.8)",
+                  filter: "drop-shadow(0 0 24px rgba(143,18,18,1)) blur(3px)",
+                  mixBlendMode: "screen",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 35%, black 65%, transparent 100%)",
+                  WebkitMaskSize: "300% 100%",
+                  WebkitMaskRepeat: "no-repeat"
+                }}
+              >
+                ABDULLAH
+              </motion.h1>
+            </motion.div>
+
+            <motion.div
               initial={{ opacity: 0, y: 40, scale: 0.95, filter: "blur(10px)" }} 
               animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-              className="font-serif font-medium italic text-white/[0.08] tracking-[-0.01em] text-center w-full"
-              style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)", lineHeight: 0.86 }}
+              transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="relative w-full flex justify-center"
             >
-              IBRAHEM
-            </motion.h1>
+              <h1
+                className="font-serif font-medium italic text-white/[0.08] tracking-[-0.01em] text-center w-full"
+                style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)", lineHeight: 0.86 }}
+              >
+                IBRAHEM
+              </h1>
+              <motion.h1
+                initial={{ WebkitMaskPosition: "200% 0%" }}
+                animate={{ WebkitMaskPosition: ["200% 0%", "-100% 0%"] }}
+                transition={{ duration: 4, ease: "linear", repeat: Infinity, repeatDelay: 2, delay: 1.5 }}
+                className="absolute inset-0 font-serif font-medium italic tracking-[-0.01em] text-center w-full text-transparent pointer-events-none"
+                style={{ 
+                  fontSize: "clamp(4.5rem, 16.5vw, 20rem)", 
+                  lineHeight: 0.86,
+                  WebkitTextStroke: "1.5px rgba(143,18,18,0.8)",
+                  filter: "drop-shadow(0 0 24px rgba(143,18,18,1)) blur(3px)",
+                  mixBlendMode: "screen",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 35%, black 65%, transparent 100%)",
+                  WebkitMaskSize: "300% 100%",
+                  WebkitMaskRepeat: "no-repeat"
+                }}
+              >
+                IBRAHEM
+              </motion.h1>
+            </motion.div>
           </motion.div>
 
           {/* z-[30] — Portrait (in front of the background text) */}
