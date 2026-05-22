@@ -1,0 +1,48 @@
+Role: You are an expert web developer and UI/UX designer. Build a highly unique, sophisticated, and modern personal portfolio website.
+
+Tech Stack: React, Next.js, Tailwind CSS, and Framer Motion.
+
+Design & Aesthetic Rules:
+- Primary background color: Deep, rich black (#000000 to #0a0a0a).
+- CRITICAL INSTRUCTION: Do NOT use any "cyberpunk", "hacker", or typical "tech/IT" aesthetics. No monospaced terminal fonts, no matrix effects, and no neon glowing accents.
+- The design must feel editorial, luxurious, and ultra-clean—like a high-end fashion magazine or an architectural showcase. 
+- Typography: Use elegant, sophisticated fonts with soft off-white or muted text for a comfortable, striking contrast.
+- Animations: Implement fluid, cinematic page transitions and smooth, deliberate scroll animations using Framer Motion.
+- Hero Section: Include a dedicated space for a profile picture (which will be a transparent PNG without a background). Layer this image with a subtle Framer Motion floating, parallax, or reveal effect to give the section depth and dimension.
+
+Website Content to Integrate:
+
+1. Hero Section:
+- Name: Abdullah [cite: 2] Ibrahem [cite: 3]
+- Title: IT Professional & Cybersecurity Engineer [cite: 7, 31]
+
+2. About Me:
+- Location: Kfaat-Alsaydeya [cite: 5], Baghdad [cite: 6]
+- Date of Birth: 2003/09/28 [cite: 13]
+- Bio: A dedicated IT professional with a deep passion for technology and problem-solving[cite: 7]. I possess solid experience in software development and programming, quickly adapting to new environments[cite: 8, 9]. As a cybersecurity engineering student, I have a strong foundation in network analysis, digital forensics, and cryptographic systems[cite: 21].
+
+3. Skills & Technologies:
+- Programming: C++, Python, JavaScript, PHP, HTML, CSS [cite: 8]
+- Databases: MySQL, SQLite, Excel [cite: 19]
+- Cybersecurity: Penetration testing, packet analysis, port scanning, encryption implementations [cite: 22], and digital forensics including image metadata and location analysis[cite: 23].
+- Soft Skills: Ability to work under pressure [cite: 15], critical thinking and problem solving [cite: 17], ability to multitask [cite: 27], fast learner [cite: 28], and communication skills[cite: 29].
+- Languages: Arabic [cite: 36] and English[cite: 37].
+
+4. Projects & Experience:
+- Built diverse applications ranging from simple automation scripts to security-focused tools and educational projects[cite: 9].
+- Developed Telegram bots using Python to handle sending reminders, collecting user input, managing data, and securely integrating APIs[cite: 24, 25].
+- Worked on various projects in cybersecurity and marketing[cite: 45].
+
+5. Education & Certifications:
+- Education: Studying as a cybersecurity engineer & studied computer engineering for two years[cite: 32].
+- Certifications:
+  - CEH, EJPT [cite: 40]
+  - Ethical Hacker - Cisco Networking Academy [cite: 41] (Verified Jul 09, 2025 [cite: 68])
+  - Introduction to Cybersecurity - Cisco Networking Academy [cite: 42, 43] (Verified Jul 06, 2025 [cite: 88])
+
+6. Contact Information (Footer):
+- Phone: 07736139034 [cite: 10]
+- Email: hyper.business77@gmail.com [cite: 11]
+- GitHub: https://github.com/Dhype7 [cite: 47]
+
+Ensure the code is modular, fully responsive, and completely breaks the mold of traditional, boxy portfolio templates.
