@@ -101,22 +101,34 @@ const glassHover =
   "hover:border-primary/22 hover:bg-white/[0.045] transition-all duration-500";
 
 // ─── Home ─────────────────────────────────────────────────────────────────────
+// Film grain SVG data URI — tiled for texture
+const GRAIN_URL = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")`;
+
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
+  const heroSpotlightRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState("hero");
 
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const photoY = useTransform(heroProgress, [0, 1], ["0%", "-22%"]);
-  const textY = useTransform(heroProgress, [0, 1], ["0%", "14%"]);
+  const photoY = useTransform(heroProgress, [0, 1], ["0%", "-18%"]);
+  const textY  = useTransform(heroProgress, [0, 1], ["0%", "10%"]);
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
+      // Global page spotlight (subtle crimson tinge for rest of page)
       if (spotlightRef.current) {
-        spotlightRef.current.style.background = `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, rgba(143,18,18,0.07), transparent 72%)`;
+        spotlightRef.current.style.background = `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, rgba(143,18,18,0.06), transparent 72%)`;
+      }
+      // Hero cinematic spotlight — uses coordinates relative to the hero section
+      if (heroSpotlightRef.current) {
+        const rect = heroSpotlightRef.current.getBoundingClientRect();
+        const rx = e.clientX - rect.left;
+        const ry = e.clientY - rect.top;
+        heroSpotlightRef.current.style.background = `radial-gradient(520px circle at ${rx}px ${ry}px, rgba(230,210,190,0.16) 0%, rgba(180,55,25,0.07) 42%, transparent 68%)`;
       }
     };
     const onScroll = () => {
@@ -212,112 +224,146 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* ── Hero ───────────────────────────────────────────────────────── */}
+      {/* ── Hero — Editorial Spotlight ─────────────────────────────────── */}
       <section
         ref={heroRef}
         id="hero"
-        className="relative min-h-screen flex items-center overflow-hidden px-6 pt-24"
+        className="relative h-screen bg-black overflow-hidden flex flex-col items-center justify-center"
       >
-        {/* Full-bleed photo — absolutely placed, fades into black */}
+        {/* ① Film grain — 35mm texture */}
+        <div
+          className="absolute inset-0 z-[60] pointer-events-none"
+          style={{
+            backgroundImage: GRAIN_URL,
+            backgroundRepeat: "repeat",
+            backgroundSize: "300px 300px",
+            opacity: 0.045,
+            mixBlendMode: "screen",
+          }}
+        />
+
+        {/* ② Edge vignette — always-on cinematic shadows */}
+        <div className="absolute inset-0 z-[6] pointer-events-none bg-[radial-gradient(ellipse_78%_72%_at_50%_48%,transparent_35%,rgba(0,0,0,0.88)_100%)]" />
+
+        {/* ③ Cinematic spotlight — mix-blend-mode: screen, mouse-tracked */}
+        <div
+          ref={heroSpotlightRef}
+          className="absolute inset-0 z-[40] pointer-events-none"
+          style={{ mixBlendMode: "screen" }}
+        />
+
+        {/* ④ Top metadata strip */}
         <motion.div
-          style={{ y: photoY }}
+          className="absolute top-0 left-0 right-0 z-[50] px-8 md:px-14 flex justify-between items-center pt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-          className="absolute inset-y-0 right-0 w-[55%] md:w-[52%] pointer-events-none"
+          transition={{ duration: 2, delay: 1.4 }}
         >
-          {/* Crimson ambient glow behind the figure */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_65%_50%,rgba(143,18,18,0.12),transparent_75%)]" />
-
-          <motion.img
-            src={profilePhoto}
-            alt="Abdullah Ibrahem"
-            data-testid="img-profile"
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 w-full h-full object-contain object-[center_10%] grayscale"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%), linear-gradient(to bottom, black 55%, transparent 96%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%), linear-gradient(to bottom, black 55%, transparent 96%)",
-              maskComposite: "intersect",
-              WebkitMaskComposite: "destination-in",
-            }}
-          />
+          <span className="text-[9px] tracking-[0.3em] uppercase text-white/22 font-light">
+            Portfolio · 2025
+          </span>
+          <span className="text-[9px] tracking-[0.3em] uppercase text-white/18 font-light">
+            Baghdad · Iraq
+          </span>
         </motion.div>
 
-        <div className="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center">
-          {/* Text side */}
-          <motion.div
-            style={{ y: textY }}
-            initial="hidden"
-            animate="show"
-            variants={stagger}
-            className="flex flex-col items-start"
-          >
-            <motion.p
-              variants={maskReveal(0)}
-              className="text-primary tracking-[0.25em] text-xs uppercase font-semibold mb-10"
-            >
-              Portfolio — IT & Cybersecurity
-            </motion.p>
+        {/* ⑤ Central editorial stage — text + portrait stacked */}
+        <div className="relative z-[20] w-full flex flex-col items-center select-none">
 
-            <div className="overflow-hidden mb-1">
-              <motion.h1
-                variants={maskReveal(0.04)}
-                className="font-serif text-[clamp(3.8rem,11vw,8.5rem)] leading-[0.88] font-medium tracking-tight"
-              >
-                Abdullah
-              </motion.h1>
-            </div>
-            <div className="overflow-hidden mb-10">
-              <motion.h1
-                variants={maskReveal(0.14)}
-                className="font-serif text-[clamp(3.8rem,11vw,8.5rem)] leading-[0.88] font-medium tracking-tight italic text-white/30"
-              >
-                Ibrahem
-              </motion.h1>
-            </div>
+          {/* The name block — both lines + portrait overlapping */}
+          <div className="relative w-full">
 
+            {/* "ABDULLAH" — behind portrait */}
             <motion.div
-              variants={fadeUp(0.28)}
-              className="w-14 h-px bg-primary/55 mb-8"
-            />
-
-            <motion.p
-              variants={fadeUp(0.33)}
-              className="text-lg text-white/55 max-w-md font-light leading-relaxed mb-12"
+              style={{ y: textY }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="relative z-10 w-full text-center"
             >
-              IT Professional & Cybersecurity Engineer specializing in robust
-              architectures, digital forensics, and cryptographic systems.
-            </motion.p>
+              <h1
+                className="font-serif font-medium text-white/[0.11] leading-[0.86] tracking-[-0.01em]"
+                style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)" }}
+              >
+                ABDULLAH
+              </h1>
+            </motion.div>
 
-            <motion.a
-              variants={fadeUp(0.38)}
-              href="#about"
-              data-testid="link-hero-discover"
-              className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase hover:text-primary transition-colors border-b border-white/10 hover:border-primary pb-2"
+            {/* Portrait — absolute center, z-20 (IN FRONT of text) */}
+            <motion.div
+              style={{ y: photoY }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+              className="absolute inset-0 z-[20] flex items-center justify-center pointer-events-none"
             >
-              Discover <ArrowDown size={13} className="animate-bounce" />
-            </motion.a>
+              <motion.img
+                src={profilePhoto}
+                alt="Abdullah Ibrahem"
+                data-testid="img-profile"
+                animate={{ y: [0, -13, 0], scale: [1, 1.014, 1] }}
+                transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+                className="grayscale brightness-90"
+                style={{
+                  width: "clamp(180px, 23vw, 400px)",
+                  height: "auto",
+                  maskImage:
+                    "linear-gradient(to bottom, black 42%, transparent 90%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 42%, transparent 90%)",
+                  filter: "grayscale(100%) brightness(0.88)",
+                }}
+              />
+            </motion.div>
+
+            {/* "IBRAHEM" — behind portrait */}
+            <motion.div
+              style={{ y: textY }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+              className="relative z-10 w-full text-center"
+            >
+              <h1
+                className="font-serif font-medium italic text-white/[0.09] leading-[0.86] tracking-[-0.01em]"
+                style={{ fontSize: "clamp(4.5rem, 16.5vw, 20rem)" }}
+              >
+                IBRAHEM
+              </h1>
+            </motion.div>
+          </div>
+
+          {/* Divider + role tagline */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.8, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-[25] flex flex-col items-center gap-4 mt-8"
+          >
+            <div className="w-12 h-px bg-primary/45" />
+            <p className="text-[10px] tracking-[0.32em] uppercase text-white/32 font-light text-center">
+              IT Professional &nbsp;·&nbsp; Cybersecurity Engineer
+            </p>
           </motion.div>
         </div>
 
-        {/* Scroll pulse line */}
-        <motion.div
+        {/* ⑥ Discover CTA */}
+        <motion.a
+          href="#about"
+          data-testid="link-hero-discover"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.6 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center"
+          transition={{ duration: 1.5, delay: 1.6 }}
+          className="absolute bottom-14 z-[50] flex flex-col items-center gap-3 text-white/22 hover:text-primary transition-colors duration-500"
         >
+          <span className="text-[9px] tracking-[0.28em] uppercase">Explore</span>
           <motion.div
             animate={{ scaleY: [0, 1, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", originY: 0 }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
             style={{ originY: 0 }}
-            className="w-px h-14 bg-gradient-to-b from-primary/50 to-transparent"
+            className="w-px h-10 bg-gradient-to-b from-primary/50 to-transparent"
           />
-        </motion.div>
+        </motion.a>
       </section>
 
       {/* ── About ──────────────────────────────────────────────────────── */}
