@@ -206,7 +206,6 @@ export default function Home() {
         {/* ── Navigation — z-50, above everything ────────────────────────── */}
         <nav className="fixed top-0 w-full px-6 md:px-12 py-5 flex justify-between items-center"
              style={{ zIndex: 50 }}>
-          <div className="absolute inset-0 bg-black/55 border-b border-white/[0.03]" />
           <a href="#hero" data-testid="link-logo"
              className="relative font-serif text-xl font-bold tracking-tight text-white/90 hover:text-primary transition-colors">
             AI.
