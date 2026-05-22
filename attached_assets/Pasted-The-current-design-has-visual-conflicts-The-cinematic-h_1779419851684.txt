@@ -1,0 +1,23 @@
+The current design has visual conflicts. The cinematic hero section (spotlight, editorial typography) is clashing with the glassmorphism sections. We need to unify the entire website into a cohesive "Moody Editorial Luxury" aesthetic. 
+
+Implement these strict visual rules to resolve the conflicts:
+
+1. Unify the Lighting (The Spotlight Effect)
+- The radial spotlight effect from the hero section must subtly continue as the user scrolls down the page. 
+- Ensure the deep black background remains pure, but let a very faint, soft maroon ambient glow follow the cursor globally across the whole site.
+
+2. Upgrade to "Smoked Glass" (Fixing the Glassmorphism)
+- Standard frosted glass clashes with the cinematic vibe. Change all glass cards to "Smoked Glass".
+- CSS Instructions: Use an extremely dark background for the cards (e.g., rgba(10, 10, 10, 0.4)), heavy backdrop blur, and remove any thick borders. 
+- The borders of the cards should be almost invisible (rgba(255, 255, 255, 0.05)), but use Framer Motion to make the borders slightly catch the light (glow faintly with the maroon accent) only when the user's cursor gets close to them.
+
+3. Typography Harmony
+- Keep the massive, elegant Serif font for the "ABDULLAH" text behind his portrait.
+- Use that SAME elegant Serif font for all section headers (About, Experience, Education) so the editorial magazine theme carries all the way to the footer. 
+- Use a highly readable, very thin, minimalist Sans-Serif font for the body text, colored in a muted ash-gray or off-white to maintain low contrast and high elegance.
+
+4. Layout Smoothing
+- Remove any boxy or rigid grid alignments. Ensure the smoked glass cards overlap slightly and use asymmetrical spacing. 
+- The transition from the cinematic Hero Section into the About/Experience sections should feel like turning the page of a high-end magazine—smooth, continuous, and breathing, not separated by hard lines.
+
+Clean up the CSS and Framer Motion variants to ensure everything looks like one single, unified masterpiece.

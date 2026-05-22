@@ -7,36 +7,26 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowDown, Mail, Phone, Github } from "lucide-react";
-import profilePhoto from "@assets/Picsart_26-05-22_05-32-49-588_1779418111626.png";
+import profilePhoto from "@assets/Picsart_26-05-22_06-17-53-785_1779419897614.png";
 
 // ─── Custom Cursor ────────────────────────────────────────────────────────────
 function CustomCursor() {
   const x = useMotionValue(-300);
   const y = useMotionValue(-300);
-
   const dotX = useSpring(x, { stiffness: 900, damping: 30 });
   const dotY = useSpring(y, { stiffness: 900, damping: 30 });
   const ringX = useSpring(x, { stiffness: 110, damping: 16 });
   const ringY = useSpring(y, { stiffness: 110, damping: 16 });
-
   const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-    };
+    const onMove = (e: MouseEvent) => { x.set(e.clientX); y.set(e.clientY); };
     const onOver = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a, button, [data-hover]")) {
-        setHovering(true);
-      }
+      if ((e.target as HTMLElement).closest("a, button, [data-hover]")) setHovering(true);
     };
     const onOut = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a, button, [data-hover]")) {
-        setHovering(false);
-      }
+      if ((e.target as HTMLElement).closest("a, button, [data-hover]")) setHovering(false);
     };
-
     window.addEventListener("mousemove", onMove);
     document.addEventListener("mouseover", onOver);
     document.addEventListener("mouseout", onOut);
@@ -94,16 +84,20 @@ const stagger = {
   show: { transition: { staggerChildren: 0.11 } },
 };
 
-// ─── Glass Card Classes ───────────────────────────────────────────────────────
-const glass =
-  "backdrop-blur-xl bg-white/[0.026] border border-white/[0.07] rounded-2xl";
-const glassHover =
-  "hover:border-primary/22 hover:bg-white/[0.045] transition-all duration-500";
+// ─── Smoked Glass Card Style ──────────────────────────────────────────────────
+// Dark, near-invisible border that glows maroon on hover via whileHover
+const smokeGlass = "backdrop-blur-2xl bg-[rgba(8,8,8,0.5)] border border-[rgba(255,255,255,0.05)] rounded-2xl";
+const smokeHover = "transition-all duration-500";
 
-// ─── Home ─────────────────────────────────────────────────────────────────────
-// Film grain SVG data URI — tiled for texture
+// Shared whileHover for all cards — maroon border catch + outer glow
+const cardHover = {
+  boxShadow: "0 0 80px -20px rgba(143,18,18,0.24), inset 0 0 0 1px rgba(143,18,18,0.18)",
+};
+
+// ─── Film grain ───────────────────────────────────────────────────────────────
 const GRAIN_URL = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")`;
 
+// ─── Home ─────────────────────────────────────────────────────────────────────
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -119,11 +113,11 @@ export default function Home() {
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      // Global page spotlight (subtle crimson tinge for rest of page)
+      // Global maroon ambient — follows cursor across entire page
       if (spotlightRef.current) {
-        spotlightRef.current.style.background = `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, rgba(143,18,18,0.06), transparent 72%)`;
+        spotlightRef.current.style.background = `radial-gradient(650px circle at ${e.clientX}px ${e.clientY}px, rgba(143,18,18,0.065), transparent 70%)`;
       }
-      // Hero cinematic spotlight — uses coordinates relative to the hero section
+      // Hero cinematic spotlight — warm studio light relative to hero
       if (heroSpotlightRef.current) {
         const rect = heroSpotlightRef.current.getBoundingClientRect();
         const rx = e.clientX - rect.left;
@@ -187,18 +181,14 @@ export default function Home() {
     <div className="bg-background text-foreground min-h-screen overflow-x-hidden selection:bg-primary/25">
       <CustomCursor />
 
-      {/* Cursor-following spotlight */}
-      <div
-        ref={spotlightRef}
-        className="fixed inset-0 z-[1] pointer-events-none transition-none"
-      />
-
-      {/* Ambient gradient */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(143,18,18,0.05),transparent)]" />
+      {/* Global maroon ambient spotlight — fixed, follows cursor across whole site */}
+      <div ref={spotlightRef} className="fixed inset-0 z-[1] pointer-events-none" />
+      {/* Subtle ambient warm top-glow */}
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_40%_at_50%_-5%,rgba(143,18,18,0.04),transparent)]" />
 
       {/* ── Navigation ─────────────────────────────────────────────────── */}
       <nav className="fixed top-0 w-full z-50 px-6 md:px-12 py-5 flex justify-between items-center">
-        <div className="absolute inset-0 backdrop-blur-lg bg-black/50 border-b border-white/[0.04]" />
+        <div className="absolute inset-0 backdrop-blur-lg bg-black/50 border-b border-white/[0.03]" />
         <a
           href="#hero"
           data-testid="link-logo"
@@ -206,7 +196,7 @@ export default function Home() {
         >
           AI.
         </a>
-        <div className="relative hidden md:flex gap-8 text-sm font-medium tracking-wide z-10">
+        <div className="relative hidden md:flex gap-8 text-sm font-light tracking-wide z-10">
           {navLinks.map((link) => (
             <a
               key={link.id}
@@ -215,7 +205,7 @@ export default function Home() {
               className={`transition-colors duration-300 ${
                 activeSection === link.id
                   ? "text-primary"
-                  : "text-white/45 hover:text-white/85"
+                  : "text-white/40 hover:text-white/80"
               }`}
             >
               {link.name}
@@ -230,7 +220,7 @@ export default function Home() {
         id="hero"
         className="relative h-screen bg-black overflow-hidden flex flex-col items-center justify-center"
       >
-        {/* ① Film grain — 35mm texture */}
+        {/* Film grain — 35mm texture */}
         <div
           className="absolute inset-0 z-[60] pointer-events-none"
           style={{
@@ -242,37 +232,34 @@ export default function Home() {
           }}
         />
 
-        {/* ② Edge vignette — always-on cinematic shadows */}
+        {/* Edge vignette — cinematic shadows at corners */}
         <div className="absolute inset-0 z-[6] pointer-events-none bg-[radial-gradient(ellipse_78%_72%_at_50%_48%,transparent_35%,rgba(0,0,0,0.88)_100%)]" />
 
-        {/* ③ Cinematic spotlight — mix-blend-mode: screen, mouse-tracked */}
+        {/* Cinematic spotlight — mix-blend-mode: screen, mouse-tracked */}
         <div
           ref={heroSpotlightRef}
           className="absolute inset-0 z-[40] pointer-events-none"
           style={{ mixBlendMode: "screen" }}
         />
 
-        {/* ④ Top metadata strip */}
+        {/* Top metadata strip */}
         <motion.div
           className="absolute top-0 left-0 right-0 z-[50] px-8 md:px-14 flex justify-between items-center pt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 2, delay: 1.4 }}
         >
-          <span className="text-[9px] tracking-[0.3em] uppercase text-white/22 font-light">
+          <span className="text-[9px] tracking-[0.3em] uppercase text-white/20 font-light">
             Portfolio · 2025
           </span>
-          <span className="text-[9px] tracking-[0.3em] uppercase text-white/18 font-light">
+          <span className="text-[9px] tracking-[0.3em] uppercase text-white/16 font-light">
             Baghdad · Iraq
           </span>
         </motion.div>
 
-        {/* ⑤ Central editorial stage — text + portrait stacked */}
+        {/* Central editorial stage */}
         <div className="relative z-[20] w-full flex flex-col items-center select-none">
-
-          {/* The name block — both lines + portrait overlapping */}
           <div className="relative w-full">
-
             {/* "ABDULLAH" — behind portrait */}
             <motion.div
               style={{ y: textY }}
@@ -289,7 +276,7 @@ export default function Home() {
               </h1>
             </motion.div>
 
-            {/* Portrait — absolute center, z-20 (IN FRONT of text) */}
+            {/* Portrait — z-20, IN FRONT of both text lines */}
             <motion.div
               style={{ y: photoY }}
               initial={{ opacity: 0 }}
@@ -303,14 +290,11 @@ export default function Home() {
                 data-testid="img-profile"
                 animate={{ y: [0, -13, 0], scale: [1, 1.014, 1] }}
                 transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-                className="grayscale brightness-90"
                 style={{
                   width: "clamp(180px, 23vw, 400px)",
                   height: "auto",
-                  maskImage:
-                    "linear-gradient(to bottom, black 42%, transparent 90%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black 42%, transparent 90%)",
+                  maskImage: "linear-gradient(to bottom, black 42%, transparent 90%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 42%, transparent 90%)",
                   filter: "grayscale(100%) brightness(0.88)",
                 }}
               />
@@ -340,21 +324,21 @@ export default function Home() {
             transition={{ duration: 1.8, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-[25] flex flex-col items-center gap-4 mt-8"
           >
-            <div className="w-12 h-px bg-primary/45" />
-            <p className="text-[10px] tracking-[0.32em] uppercase text-white/32 font-light text-center">
+            <div className="w-12 h-px bg-primary/40" />
+            <p className="text-[10px] tracking-[0.32em] uppercase text-white/30 font-light text-center">
               IT Professional &nbsp;·&nbsp; Cybersecurity Engineer
             </p>
           </motion.div>
         </div>
 
-        {/* ⑥ Discover CTA */}
+        {/* Explore CTA */}
         <motion.a
           href="#about"
           data-testid="link-hero-discover"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 1.6 }}
-          className="absolute bottom-14 z-[50] flex flex-col items-center gap-3 text-white/22 hover:text-primary transition-colors duration-500"
+          className="absolute bottom-14 z-[50] flex flex-col items-center gap-3 text-white/20 hover:text-primary transition-colors duration-500"
         >
           <span className="text-[9px] tracking-[0.28em] uppercase">Explore</span>
           <motion.div
@@ -364,10 +348,13 @@ export default function Home() {
             className="w-px h-10 bg-gradient-to-b from-primary/50 to-transparent"
           />
         </motion.a>
+
+        {/* Magazine page-turn fade — hero bleeds into next section */}
+        <div className="absolute bottom-0 inset-x-0 h-40 z-[5] pointer-events-none bg-gradient-to-b from-transparent to-black" />
       </section>
 
       {/* ── About ──────────────────────────────────────────────────────── */}
-      <section id="about" className="py-40 px-6 relative border-t border-white/[0.04]">
+      <section id="about" className="py-48 px-6 relative">
         <div className="container mx-auto max-w-6xl">
           <motion.div
             initial="hidden"
@@ -383,19 +370,19 @@ export default function Home() {
                   className="font-serif text-5xl md:text-6xl leading-[1.05]"
                 >
                   Quiet<br />
-                  <span className="italic text-white/35">Precision.</span>
+                  <span className="italic text-white/30">Precision.</span>
                 </motion.h2>
               </div>
               <motion.div
                 variants={fadeUp(0.1)}
-                className="space-y-5 text-xs tracking-[0.14em] uppercase text-white/30"
+                className="space-y-5 text-[11px] tracking-[0.16em] uppercase text-white/28"
               >
                 <p>
-                  <span className="text-white/65 mr-4">Location</span>
+                  <span className="text-white/55 mr-4">Location</span>
                   Kfaat-Alsaydeya, Baghdad
                 </p>
                 <p>
-                  <span className="text-white/65 mr-4">Born</span>
+                  <span className="text-white/55 mr-4">Born</span>
                   September 28, 2003
                 </p>
               </motion.div>
@@ -404,7 +391,7 @@ export default function Home() {
             <div className="md:col-span-7 flex flex-col justify-center">
               <motion.p
                 variants={fadeUp()}
-                className="text-xl md:text-2xl leading-relaxed text-white/72 font-light mb-8"
+                className="text-xl md:text-2xl leading-relaxed text-[#b0a8a0] font-light mb-8"
               >
                 A dedicated IT professional with a deep passion for technology
                 and problem-solving. Solid experience in software development
@@ -412,7 +399,7 @@ export default function Home() {
               </motion.p>
               <motion.p
                 variants={fadeUp(0.1)}
-                className="text-lg text-white/42 leading-relaxed font-light"
+                className="text-lg text-[#6a6560] leading-relaxed font-light"
               >
                 As a cybersecurity engineering student, I have built a strong
                 foundation in network analysis, digital forensics, and
@@ -426,10 +413,7 @@ export default function Home() {
       </section>
 
       {/* ── Skills ─────────────────────────────────────────────────────── */}
-      <section
-        id="skills"
-        className="py-40 px-6 relative border-t border-white/[0.04] overflow-hidden"
-      >
+      <section id="skills" className="py-40 px-6 relative overflow-hidden">
         <div className="container mx-auto max-w-7xl">
           <motion.div
             initial="hidden"
@@ -448,37 +432,27 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Asymmetric glass grid */}
+          {/* Asymmetric smoked-glass grid */}
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-4">
+
             {/* Cybersecurity — large */}
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ boxShadow: "0 0 70px -10px rgba(143,18,18,0.18)" }}
-              className={`${glass} ${glassHover} col-span-2 lg:col-span-5 p-8 group relative overflow-hidden`}
+              whileHover={cardHover}
+              className={`${smokeGlass} ${smokeHover} col-span-2 lg:col-span-5 p-8 group relative overflow-hidden`}
               data-hover
             >
-              <div className="absolute -top-20 -right-16 w-52 h-52 rounded-full bg-primary/[0.05] blur-2xl group-hover:bg-primary/[0.1] transition-all duration-700" />
-              <h3 className="font-serif text-2xl md:text-3xl text-white/85 mb-8 group-hover:text-primary transition-colors duration-300">
+              <div className="absolute -top-20 -right-16 w-52 h-52 rounded-full bg-primary/[0.04] blur-2xl group-hover:bg-primary/[0.08] transition-all duration-700" />
+              <h3 className="font-serif text-2xl md:text-3xl text-white/80 mb-8 group-hover:text-primary transition-colors duration-300">
                 Cybersecurity
               </h3>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
-                {[
-                  "Penetration Testing",
-                  "Packet Analysis",
-                  "Port Scanning",
-                  "Encryption",
-                  "Digital Forensics",
-                  "Metadata Analysis",
-                ].map((s) => (
-                  <li
-                    key={s}
-                    className="text-white/48 font-light text-sm flex items-center gap-2.5"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-primary/55 flex-shrink-0" />
-                    {s}
+                {["Penetration Testing","Packet Analysis","Port Scanning","Encryption","Digital Forensics","Metadata Analysis"].map((s) => (
+                  <li key={s} className="text-[#6a6560] font-light text-sm flex items-center gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-primary/45 flex-shrink-0" />{s}
                   </li>
                 ))}
               </ul>
@@ -490,22 +464,18 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              whileHover={{ boxShadow: "0 0 70px -10px rgba(143,18,18,0.18)" }}
-              className={`${glass} ${glassHover} col-span-2 lg:col-span-4 p-8 group relative overflow-hidden lg:mt-8`}
+              whileHover={cardHover}
+              className={`${smokeGlass} ${smokeHover} col-span-2 lg:col-span-4 p-8 group relative overflow-hidden lg:mt-8`}
               data-hover
             >
-              <div className="absolute -bottom-14 -left-14 w-44 h-44 rounded-full bg-primary/[0.04] blur-2xl group-hover:bg-primary/[0.09] transition-all duration-700" />
-              <h3 className="font-serif text-2xl text-white/85 mb-8 group-hover:text-primary transition-colors duration-300">
+              <div className="absolute -bottom-14 -left-14 w-44 h-44 rounded-full bg-primary/[0.03] blur-2xl group-hover:bg-primary/[0.07] transition-all duration-700" />
+              <h3 className="font-serif text-2xl text-white/80 mb-8 group-hover:text-primary transition-colors duration-300">
                 Development
               </h3>
               <ul className="space-y-4">
                 {["C++", "Python", "JavaScript", "PHP", "HTML / CSS"].map((s) => (
-                  <li
-                    key={s}
-                    className="text-white/48 font-light text-sm flex items-center gap-2.5"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-primary/55 flex-shrink-0" />
-                    {s}
+                  <li key={s} className="text-[#6a6560] font-light text-sm flex items-center gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-primary/45 flex-shrink-0" />{s}
                   </li>
                 ))}
               </ul>
@@ -517,52 +487,38 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              whileHover={{ boxShadow: "0 0 70px -10px rgba(143,18,18,0.18)" }}
-              className={`${glass} ${glassHover} col-span-2 lg:col-span-3 p-8 group relative overflow-hidden`}
+              whileHover={cardHover}
+              className={`${smokeGlass} ${smokeHover} col-span-2 lg:col-span-3 p-8 group relative overflow-hidden`}
               data-hover
             >
-              <h3 className="font-serif text-xl text-white/85 mb-8 group-hover:text-primary transition-colors duration-300">
+              <h3 className="font-serif text-xl text-white/80 mb-8 group-hover:text-primary transition-colors duration-300">
                 Data & Systems
               </h3>
               <ul className="space-y-4">
                 {["MySQL", "SQLite", "Excel", "API Integration"].map((s) => (
-                  <li
-                    key={s}
-                    className="text-white/48 font-light text-sm flex items-center gap-2.5"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-primary/55 flex-shrink-0" />
-                    {s}
+                  <li key={s} className="text-[#6a6560] font-light text-sm flex items-center gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-primary/45 flex-shrink-0" />{s}
                   </li>
                 ))}
               </ul>
             </motion.div>
 
-            {/* Soft Skills — wide pill */}
+            {/* Soft Skills — wide */}
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-              whileHover={{ boxShadow: "0 0 70px -10px rgba(143,18,18,0.18)" }}
-              className={`${glass} ${glassHover} col-span-2 lg:col-span-7 p-8 group`}
+              whileHover={cardHover}
+              className={`${smokeGlass} ${smokeHover} col-span-2 lg:col-span-7 p-8 group`}
               data-hover
             >
-              <h3 className="font-serif text-2xl text-white/85 mb-8 group-hover:text-primary transition-colors duration-300">
+              <h3 className="font-serif text-2xl text-white/80 mb-8 group-hover:text-primary transition-colors duration-300">
                 Soft Skills
               </h3>
               <ul className="flex flex-wrap gap-3">
-                {[
-                  "Critical Thinking",
-                  "Problem Solving",
-                  "Under Pressure",
-                  "Fast Learner",
-                  "Multitasking",
-                  "Communication",
-                ].map((s) => (
-                  <li
-                    key={s}
-                    className="text-white/48 font-light text-sm border border-white/[0.07] px-4 py-2 rounded-full hover:border-primary/35 hover:text-white/65 transition-all"
-                  >
+                {["Critical Thinking","Problem Solving","Under Pressure","Fast Learner","Multitasking","Communication"].map((s) => (
+                  <li key={s} className="text-[#6a6560] font-light text-sm border border-[rgba(255,255,255,0.06)] px-4 py-2 rounded-full hover:border-primary/30 hover:text-white/60 transition-all">
                     {s}
                   </li>
                 ))}
@@ -575,20 +531,18 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-              whileHover={{ boxShadow: "0 0 70px -10px rgba(143,18,18,0.18)" }}
-              className={`${glass} ${glassHover} col-span-2 lg:col-span-5 p-8 group flex items-center justify-between`}
+              whileHover={cardHover}
+              className={`${smokeGlass} ${smokeHover} col-span-2 lg:col-span-5 p-8 group flex items-center justify-between`}
               data-hover
             >
-              <h3 className="font-serif text-2xl text-white/85 group-hover:text-primary transition-colors duration-300">
+              <h3 className="font-serif text-2xl text-white/80 group-hover:text-primary transition-colors duration-300">
                 Languages
               </h3>
               <div className="flex gap-8">
                 {["Arabic", "English"].map((lang) => (
                   <div key={lang} className="flex flex-col items-center gap-2">
-                    <span className="font-serif text-3xl text-white/22">{lang[0]}</span>
-                    <span className="text-[10px] tracking-widest uppercase text-white/35">
-                      {lang}
-                    </span>
+                    <span className="font-serif text-3xl text-white/18">{lang[0]}</span>
+                    <span className="text-[10px] tracking-widest uppercase text-[#6a6560]">{lang}</span>
                   </div>
                 ))}
               </div>
@@ -598,10 +552,7 @@ export default function Home() {
       </section>
 
       {/* ── Experience ─────────────────────────────────────────────────── */}
-      <section
-        id="experience"
-        className="py-40 px-6 relative border-t border-white/[0.04]"
-      >
+      <section id="experience" className="py-40 px-6 relative">
         <div className="container mx-auto max-w-6xl">
           <motion.div
             initial="hidden"
@@ -615,7 +566,7 @@ export default function Home() {
                 className="font-serif text-5xl md:text-7xl"
               >
                 Work &<br />
-                <span className="italic text-white/30">Projects.</span>
+                <span className="italic text-white/25">Projects.</span>
               </motion.h2>
             </div>
 
@@ -626,28 +577,24 @@ export default function Home() {
                   initial={{ opacity: 0, x: -24 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{
-                    duration: 0.85,
-                    ease: [0.16, 1, 0.3, 1],
-                    delay: idx * 0.1,
-                  }}
-                  whileHover={{ boxShadow: "0 0 80px -15px rgba(143,18,18,0.22)" }}
-                  className={`${glass} ${glassHover} p-8 md:p-10 grid grid-cols-1 md:grid-cols-4 gap-6 group`}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
+                  whileHover={cardHover}
+                  className={`${smokeGlass} ${smokeHover} p-8 md:p-10 grid grid-cols-1 md:grid-cols-4 gap-6 group`}
                   data-hover
                 >
                   <div className="flex flex-col justify-between gap-4">
-                    <span className="text-xs uppercase tracking-[0.22em] text-primary font-semibold">
+                    <span className="text-[11px] uppercase tracking-[0.22em] text-primary font-light">
                       {exp.role}
                     </span>
-                    <span className="font-serif text-5xl text-white/10 leading-none hidden md:block">
+                    <span className="font-serif text-5xl text-white/[0.07] leading-none hidden md:block">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="md:col-span-3">
-                    <h3 className="text-2xl md:text-3xl font-serif mb-4 group-hover:text-white transition-colors duration-300">
+                    <h3 className="text-2xl md:text-3xl font-serif mb-4 text-white/75 group-hover:text-white transition-colors duration-300">
                       {exp.title}
                     </h3>
-                    <p className="text-white/48 font-light leading-relaxed">{exp.desc}</p>
+                    <p className="text-[#6a6560] font-light leading-relaxed">{exp.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -657,10 +604,7 @@ export default function Home() {
       </section>
 
       {/* ── Education & Certs ──────────────────────────────────────────── */}
-      <section
-        id="education"
-        className="py-40 px-6 relative border-t border-white/[0.04]"
-      >
+      <section id="education" className="py-40 px-6 relative">
         <div className="container mx-auto max-w-6xl">
           <motion.div
             initial="hidden"
@@ -679,7 +623,7 @@ export default function Home() {
                   Education.
                 </motion.h2>
               </div>
-              <motion.div variants={fadeUp()} className="space-y-5">
+              <motion.div variants={fadeUp()} className="space-y-4">
                 {[
                   {
                     degree: "Cybersecurity Engineering",
@@ -696,22 +640,18 @@ export default function Home() {
                 ].map((edu, idx) => (
                   <motion.div
                     key={idx}
-                    whileHover={{ boxShadow: "0 0 55px -14px rgba(143,18,18,0.2)" }}
-                    className={`${glass} ${glassHover} p-8 relative`}
+                    whileHover={cardHover}
+                    className={`${smokeGlass} ${smokeHover} p-8 relative group`}
                     data-hover
                   >
                     {edu.active && (
-                      <span className="absolute top-6 right-6 text-[9px] tracking-widest uppercase text-primary border border-primary/30 px-2.5 py-1 rounded-full">
+                      <span className="absolute top-6 right-6 text-[9px] tracking-widest uppercase text-primary border border-primary/25 px-2.5 py-1 rounded-full">
                         Active
                       </span>
                     )}
-                    <h3 className="font-serif text-2xl mb-2">{edu.degree}</h3>
-                    <p className="text-white/35 text-xs uppercase tracking-widest mb-5">
-                      {edu.status}
-                    </p>
-                    <p className="text-white/50 font-light leading-relaxed text-sm">
-                      {edu.desc}
-                    </p>
+                    <h3 className="font-serif text-2xl mb-2 text-white/75 group-hover:text-white transition-colors duration-300">{edu.degree}</h3>
+                    <p className="text-white/25 text-[10px] uppercase tracking-widest mb-5">{edu.status}</p>
+                    <p className="text-[#6a6560] font-light leading-relaxed text-sm">{edu.desc}</p>
                   </motion.div>
                 ))}
               </motion.div>
@@ -735,23 +675,21 @@ export default function Home() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: idx * 0.08 }}
-                    whileHover={{ boxShadow: "0 0 55px -14px rgba(143,18,18,0.2)" }}
-                    className={`${glass} ${glassHover} p-6 flex items-start justify-between gap-4 group`}
+                    whileHover={cardHover}
+                    className={`${smokeGlass} ${smokeHover} p-6 flex items-start justify-between gap-4 group`}
                     data-hover
                   >
                     <div>
                       <h3 className="font-serif text-xl text-primary mb-1 group-hover:text-white transition-colors duration-300">
                         {cert.name}
                       </h3>
-                      <p className="text-white/52 font-light text-sm">{cert.desc}</p>
+                      <p className="text-[#6a6560] font-light text-sm">{cert.desc}</p>
                       {cert.date && (
-                        <p className="text-white/22 text-[10px] mt-2.5 uppercase tracking-widest">
-                          {cert.date}
-                        </p>
+                        <p className="text-white/20 text-[10px] mt-2.5 uppercase tracking-widest">{cert.date}</p>
                       )}
                     </div>
-                    <div className="w-8 h-8 rounded-full border border-primary/20 flex-shrink-0 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/6 transition-all">
-                      <div className="w-2 h-2 rounded-full bg-primary/45 group-hover:bg-primary transition-colors" />
+                    <div className="w-8 h-8 rounded-full border border-primary/18 flex-shrink-0 flex items-center justify-center group-hover:border-primary/45 group-hover:bg-primary/5 transition-all">
+                      <div className="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
                     </div>
                   </motion.div>
                 ))}
@@ -764,7 +702,7 @@ export default function Home() {
       {/* ── Contact ────────────────────────────────────────────────────── */}
       <section
         id="contact"
-        className="py-40 md:py-56 px-6 relative border-t border-white/[0.04] flex flex-col items-center justify-center text-center"
+        className="py-40 md:py-56 px-6 relative flex flex-col items-center justify-center text-center"
       >
         <motion.div
           initial="hidden"
@@ -779,13 +717,13 @@ export default function Home() {
               className="font-serif text-6xl md:text-8xl lg:text-[9rem] leading-[0.9]"
             >
               Let's<br />
-              <span className="italic text-white/28">Connect.</span>
+              <span className="italic text-white/22">Connect.</span>
             </motion.h2>
           </div>
 
           <motion.p
             variants={fadeUp(0.1)}
-            className="text-lg text-white/38 font-light max-w-xl mx-auto mb-20"
+            className="text-lg text-[#6a6560] font-light max-w-xl mx-auto mb-20"
           >
             Open for opportunities, collaborations, and discussions around
             security architecture and innovative software solutions.
@@ -796,24 +734,9 @@ export default function Home() {
             className="flex flex-col md:flex-row justify-center gap-4 mb-32"
           >
             {[
-              {
-                Icon: Mail,
-                label: "hyper.business77@gmail.com",
-                href: "mailto:hyper.business77@gmail.com",
-                testId: "link-email",
-              },
-              {
-                Icon: Phone,
-                label: "07736 139 034",
-                href: "tel:07736139034",
-                testId: "link-phone",
-              },
-              {
-                Icon: Github,
-                label: "Dhype7",
-                href: "https://github.com/Dhype7",
-                testId: "link-github",
-              },
+              { Icon: Mail,   label: "hyper.business77@gmail.com", href: "mailto:hyper.business77@gmail.com", testId: "link-email" },
+              { Icon: Phone,  label: "07736 139 034",              href: "tel:07736139034",                  testId: "link-phone" },
+              { Icon: Github, label: "Dhype7",                     href: "https://github.com/Dhype7",        testId: "link-github" },
             ].map(({ Icon, label, href, testId }) => (
               <motion.a
                 key={href}
@@ -821,25 +744,20 @@ export default function Home() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 data-testid={testId}
-                whileHover={{ boxShadow: "0 0 55px -10px rgba(143,18,18,0.28)" }}
-                className={`${glass} group flex items-center gap-4 px-7 py-5 hover:border-primary/28 transition-all duration-500`}
+                whileHover={cardHover}
+                className={`${smokeGlass} group flex items-center gap-4 px-7 py-5 ${smokeHover}`}
               >
-                <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-primary/6 transition-all">
-                  <Icon
-                    size={15}
-                    className="text-white/55 group-hover:text-primary transition-colors"
-                  />
+                <div className="w-10 h-10 rounded-full border border-white/[0.06] flex items-center justify-center group-hover:border-primary/35 group-hover:bg-primary/5 transition-all">
+                  <Icon size={15} className="text-white/40 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-sm text-white/45 group-hover:text-white/75 transition-colors">
-                  {label}
-                </span>
+                <span className="text-sm text-[#6a6560] group-hover:text-white/70 transition-colors">{label}</span>
               </motion.a>
             ))}
           </motion.div>
 
           <motion.div
             variants={fadeUp(0.26)}
-            className="flex flex-col md:flex-row justify-between items-center w-full pt-8 border-t border-white/[0.04] text-[10px] text-white/18 tracking-widest uppercase"
+            className="flex flex-col md:flex-row justify-between items-center w-full pt-8 border-t border-[rgba(255,255,255,0.04)] text-[10px] text-white/14 tracking-widest uppercase"
           >
             <p>© {new Date().getFullYear()} Abdullah Ibrahem</p>
             <p className="mt-4 md:mt-0">Based in Baghdad, Iraq</p>
