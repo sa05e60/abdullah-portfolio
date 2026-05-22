@@ -1,0 +1,26 @@
+Role: Act as a Senior Next.js & UI/UX Architect. Stop generating new features or content. Your only task right now is to fix the severe visual and layout conflicts occurring on the page.
+
+Current Problem: 
+The UI layers are crashing into each other. The cinematic spotlight, the massive editorial typography, and the smoked glass cards are conflicting, likely due to bad z-indexing, absolute positioning issues, or improper overlapping. 
+
+Execute the following Architectural Hard Reset:
+
+1. Strict Z-Index Hierarchy
+You must reorganize the page layers strictly as follows:
+- z-[0]: Pure deep black background (#000000).
+- z-[10]: The interactive radial spotlight effect. (CRITICAL: MUST have `pointer-events-none` so it never blocks clicks).
+- z-[20]: The massive editorial "ABDULLAH" background text in the Hero Section.
+- z-[30]: The main scrolling content (Abdullah's portrait, the text blocks, and the experience/education sections).
+
+2. Fix the Spotlight Component
+Extract the Spotlight into its own `'use client'` component if it isn't already. Ensure it spans the entire viewport but does NOT push the content down or create scrollbars. 
+
+3. Fix the "Smoked Glass" Cards
+Stop using heavy, bright frosted glass. Overwrite all glassmorphism cards (Experience, Education, Skills) with this exact Tailwind string to ensure they look elegant and don't clash with the dark theme:
+`className="relative overflow-hidden rounded-3xl bg-white/[0.02] backdrop-blur-2xl border border-white/[0.04] shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all duration-300 hover:bg-white/[0.04]"`
+
+4. Clean the Layout Flow
+- Ensure the Hero Section takes up exactly `min-h-screen` and uses flex/grid to center the portrait and massive text perfectly.
+- Ensure the transition from the Hero Section to the scrolling content is smooth. Do not use absolute positioning for the main content blocks; let the normal document flow handle them.
+
+Review your DOM structure, fix the CSS conflicts, and ensure the moody editorial luxury aesthetic is perfectly intact without any overlapping text or broken containers.
